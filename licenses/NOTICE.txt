@@ -1,0 +1,11 @@
+﻿Third-party components distributed as unmodified DLLs from LibreHardwareMonitor 0.9.6.
+Release https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases/tag/v0.9.6
+
+Mozilla Public License 2.0 (MPL-2.0.txt). Source code for these libraries is available here.
+LibreHardwareMonitorLib 0.9.6 — https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/3d331e3370efb858411f19511373eff65a218701
+BlackSharp.Core 1.0.7 — https://github.com/Blacktempel/BlackSharp/tree/c70b735c6cec123ee8a046ac4a0bc6c606f52cf0
+DiskInfoToolkit 1.1.2 — https://github.com/Blacktempel/DiskInfoToolkit/tree/25319eae5781e75bcf141e844ceab2afe94d40ea
+RAMSPDToolkit-NDD 1.4.2 — https://github.com/Blacktempel/RAMSPDToolkit/tree/3b47b960e0830fef344624ad5e389675d5f0a1ce
+
+HIDSharp 2.6.4 — see hidsharp.txt
+Microsoft System.Buffers 4.6.1, System.Memory 4.6.3, System.Numerics.Vectors 4.6.1 and System.Runtime.CompilerServices.Unsafe 6.1.2 — see dotnet-MIT.txt
