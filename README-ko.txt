@@ -1,9 +1,9 @@
-﻿Han Monitor | Windows x64
+﻿Conitor | Windows x64
 
-1. ZIP 전체를 원하는 폴더에 압축 해제합니다. HanWidget.exe와 HanWidget.runtime 폴더를 함께 둡니다.
-2. HanWidget.exe를 실행하면 CPU 및 메모리 사용률이 표시됩니다.
+1. ZIP 전체를 원하는 폴더에 압축 해제합니다. Conitor.exe와 Conitor.runtime 폴더를 함께 둡니다.
+2. Conitor.exe를 실행하면 CPU 및 메모리 사용률이 표시됩니다.
 3. CPU 온도까지 보려면 PawnIO 드라이버가 필요합니다. 설치되어 있지 않다면 공식 사이트 https://pawnio.eu/ 에서 설치합니다.
-4. 위젯의 LINK를 클릭하고 HanSensors.exe의 관리자 권한 요청을 승인합니다.
+4. 위젯의 LINK를 클릭하고 ConitorSensors.exe의 관리자 권한 요청을 승인합니다.
    LHM이 표시되면 센서 보조 프로그램이 연결된 상태입니다. 별도의 Libre Hardware Monitor 앱은 필요 없습니다.
 
 온도 읽기

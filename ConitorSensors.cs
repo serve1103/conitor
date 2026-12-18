@@ -4,7 +4,7 @@ using System.Threading;
 using System.Runtime.InteropServices;
 using LibreHardwareMonitor.Hardware;
 
-class HanSensors {
+class ConitorSensors {
     [DllImport("user32.dll", CharSet=CharSet.Unicode)]
     static extern IntPtr FindWindow(string cls,string title);
     [DllImport("kernel32.dll")] static extern ulong GetTickCount64();

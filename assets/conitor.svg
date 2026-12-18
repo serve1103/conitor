@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128" shape-rendering="crispEdges">
+  <title>Conitor</title>
+  <g fill="#192232">
+    <path d="M4 2h24v2h2v2h2v18h-2v2h-2v2h-2v2h-6v-2h-8v2H6v-2H4v-2H2v-2H0V6h2V4h2z"/>
+    <path fill="#ffb550" d="M4 4h24v2h2v16h-2v2H4v-2H2V6h2z"/>
+    <path d="M6 6h20v2h2v12h-2v2H6v-2H4V8h2z"/>
+    <path fill="#ffb550" d="M12 8h10v4h-4v-2h-4v2h-2v4h2v2h4v-2h4v4H12v-2h-2v-2H8v-4h2v-2h2z"/>
+    <path fill="#ffb550" d="M22 24h4v2h-4z"/>
+  </g>
+</svg>

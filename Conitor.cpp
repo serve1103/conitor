@@ -13,6 +13,7 @@ using namespace Gdiplus;
 
 constexpr int W=286,H=245;
 constexpr UINT Reading=WM_APP+1;
+HICON badge=nullptr;
 bool pinned=true;
 double temp=-1,cpu=-1,ram=0,history[60];
 int samples=0,hover=0;
@@ -47,10 +48,10 @@ void connectSensors(HWND w){
     if(!slash) return;
     *slash=0;
     wchar_t folder[1100],helper[1150];
-    swprintf(folder,1100,L"%ls\\HanWidget.runtime",path);
-    swprintf(helper,1150,L"%ls\\HanSensors.exe",folder);
+    swprintf(folder,1100,L"%ls\\Conitor.runtime",path);
+    swprintf(helper,1150,L"%ls\\ConitorSensors.exe",folder);
     if(GetFileAttributesW(helper)==INVALID_FILE_ATTRIBUTES)
-        MessageBoxW(w,L"HanWidget.runtime\\HanSensors.exe is missing.",L"Han Monitor",MB_ICONWARNING);
+        MessageBoxW(w,L"Conitor.runtime\\ConitorSensors.exe is missing.",L"Conitor",MB_ICONWARNING);
     else if(INT_PTR(ShellExecuteW(w,L"runas",helper,nullptr,folder,SW_HIDE))<=32)
         MessageBeep(MB_ICONWARNING);
 }
@@ -111,7 +112,7 @@ void update(HWND w){
     if(GlobalMemoryStatusEx(&m)) ram=100.-100.*m.ullAvailPhys/m.ullTotalPhys;
     if(GetTickCount64()-lastTemp>8000){connected=false;temp=-1;processor=fan=core=-1;samples=0;}
     wchar_t title[128];
-    swprintf(title,128,L"Han Monitor | TZ00 %.1f | CPU %.1f | RAM %.1f | CPU Package %d | RPM %d | Core max %d",temp,cpu,ram,processor,fan,core);
+    swprintf(title,128,L"Conitor | TZ00 %.1f | CPU %.1f | RAM %.1f | CPU Package %d | RPM %d | Core max %d",temp,cpu,ram,processor,fan,core);
     SetWindowText(w,title);InvalidateRect(w,nullptr,FALSE);
 }
 void draw(HWND w){
@@ -131,9 +132,10 @@ void draw(HWND w){
         auto line=[&](float x,float y,float a,float b,Color c,float width=1.5f){
             Pen p(c,width);p.SetLineCap(LineCapRound,LineCapRound,DashCapRound);g.DrawLine(&p,x,y,a,b);
         };
-        line(17,21,22,21,mint);line(22,21,25,14,mint);line(25,14,29,27,mint);
-        line(29,27,32,21,mint);line(32,21,37,21,mint);
-        text(L"Han Monitor",43,10,14,white,true);
+        HDC iconDC=g.GetHDC();
+        DrawIconEx(iconDC,int(14*scale),int(9*scale),badge,int(24*scale),int(24*scale),0,nullptr,DI_NORMAL);
+        g.ReleaseHDC(iconDC);
+        text(L"Conitor",43,10,14,white,true);
         text(L"PIN",210,12,11,hover==1?white:pinned?mint:muted,true);
         Color x=hover==2?Color(0xffff8383):muted;
         line(258,16,268,26,x);line(268,16,258,26,x);
@@ -232,12 +234,14 @@ int WINAPI wWinMain(HINSTANCE inst,HINSTANCE,LPWSTR args,int){
     GdiplusStartupInput input;ULONG_PTR token;
     if(GdiplusStartup(&token,&input,nullptr)!=Ok)return 1;
     WNDCLASS wc={};wc.lpfnWndProc=proc;wc.hInstance=inst;wc.lpszClassName=cls;
+    wc.hIcon=LoadIconW(inst,MAKEINTRESOURCEW(1));
+    badge=(HICON)LoadImageW(inst,MAKEINTRESOURCEW(1),IMAGE_ICON,48,48,LR_SHARED);
     RegisterClass(&wc);
     RECT area;SystemParametersInfo(SPI_GETWORKAREA,0,&area,0);
     scale=GetDpiForSystem()/96.f;
     int width=int(W*scale),height=int(H*scale);
     stopEvent=CreateEvent(nullptr,TRUE,FALSE,nullptr);
-    HWND w=CreateWindowEx(WS_EX_TOOLWINDOW|WS_EX_TOPMOST|WS_EX_LAYERED,cls,L"Han Monitor",WS_POPUP,
+    HWND w=CreateWindowEx(WS_EX_TOOLWINDOW|WS_EX_TOPMOST|WS_EX_LAYERED,cls,L"Conitor",WS_POPUP,
         area.right-width-22,area.top+24,width,height,nullptr,nullptr,inst,nullptr);
     if(!w)return 2;
     SetLayeredWindowAttributes(w,0,246,LWA_ALPHA);
@@ -250,5 +254,3 @@ int WINAPI wWinMain(HINSTANCE inst,HINSTANCE,LPWSTR args,int){
     WaitForSingleObject(worker,2000);CloseHandle(worker);
     GdiplusShutdown(token);return 0;
 }
-
-
